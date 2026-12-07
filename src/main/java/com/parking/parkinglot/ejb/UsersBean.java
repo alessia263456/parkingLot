@@ -15,10 +15,10 @@ import java.util.List;
 import java.util.logging.Logger;
 
 @Stateless
-public class UserBean {
+public class UsersBean {
     @Inject
     PasswordBean passwordBean;
-    private static final Logger LOG = Logger.getLogger(UserBean.class.getName());
+    private static final Logger LOG = Logger.getLogger(UsersBean.class.getName());
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -59,5 +59,13 @@ public class UserBean {
             userGroup.setUserGroup(group);
             entityManager.persist(userGroup);
         }
+    }
+
+    public Collection<String> findUsernamesByUserIds(Collection<Long> userIds)
+    {
+        List<String> usernames= entityManager.createQuery("SELECT u.username FROM User u WHERE u.id IN :userIds", String.class)
+            .setParameter("userIds",userIds)
+            .getResultList();
+        return usernames;
     }
 }

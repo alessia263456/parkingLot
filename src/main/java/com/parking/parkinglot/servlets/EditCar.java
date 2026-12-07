@@ -3,7 +3,7 @@ package com.parking.parkinglot.servlets;
 import com.parking.parkinglot.common.CarDto;
 import com.parking.parkinglot.common.UserDto;
 import com.parking.parkinglot.ejb.CarsBean;
-import com.parking.parkinglot.ejb.UserBean;
+import com.parking.parkinglot.ejb.UsersBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -16,7 +16,7 @@ import java.util.List;
 @WebServlet(name = "EditCar", value = "/EditCar")
 public class EditCar extends HttpServlet {
     @Inject
-    UserBean userBean;
+    UsersBean userBean;
 
     @Inject
     CarsBean carsBean;

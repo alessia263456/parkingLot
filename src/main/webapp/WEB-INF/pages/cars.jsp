@@ -29,7 +29,14 @@
                 <td>${car.licensePlate}</td>
                 <td>${car.parkingSpot}</td>
                 <td>${car.ownerName}</td>
+                <td>
+                    <img src="${pageContext.request.contextPath}/CarPhotos?id=${car.id}" width="48"/>
+                </td>
                 <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+                    <td>
+                        <a class="btn btn-secondary"
+                           href="${pageContext.request.contextPath}/AddCarPhoto?id=${car.id}" role="button">Add photo</a>
+                    </td>
                     <td>
                         <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
                     </td>

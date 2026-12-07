@@ -1,6 +1,6 @@
 package com.parking.parkinglot.servlets;
 
-import com.parking.parkinglot.ejb.UserBean;
+import com.parking.parkinglot.ejb.UsersBean;
 import jakarta.inject.Inject;
 import jakarta.servlet.*;
 import jakarta.servlet.http.*;
@@ -13,7 +13,7 @@ import java.util.Arrays;
 @WebServlet(name = "AddUser", value = "/AddUser")
 public class AddUser extends HttpServlet {
     @Inject
-    UserBean usersBean;
+    UsersBean usersBean;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
