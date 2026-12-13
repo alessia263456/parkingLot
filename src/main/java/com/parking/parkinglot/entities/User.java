@@ -1,6 +1,7 @@
 package com.parking.parkinglot.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -40,6 +41,8 @@ public class User {
         this.password = password;
     }
 
+    @Email
+    @Column(unique = true,nullable = false,length=100)
     public String getEmail() {
         return email;
     }
@@ -48,6 +51,8 @@ public class User {
         this.email = email;
     }
 
+    @Basic
+    @Column(unique = true,nullable = false,length = 100)
     public String getUsername() {
         return username;
     }
